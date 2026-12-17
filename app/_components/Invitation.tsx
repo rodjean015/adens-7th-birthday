@@ -9,6 +9,7 @@ import { Countdown } from "./Countdown";
 import { PartyDetails } from "./PartyDetails";
 import { Gallery } from "./Gallery";
 import { Wishlist } from "./Wishlist";
+import { Arcade } from "./arcade/Arcade";
 import { Rsvp } from "./Rsvp";
 import { Footer } from "./Footer";
 
@@ -45,6 +46,7 @@ export function Invitation({ guestName }: Props) {
         <PartyDetails />
         <Gallery />
         <Wishlist />
+        <Arcade />
         <Rsvp />
       </main>
       <Footer />

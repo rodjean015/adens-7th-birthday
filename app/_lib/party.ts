@@ -51,6 +51,8 @@ export const party = {
     "Tita Jelly & Fam",
     "Tito Rhudie & Fam",
     "Tita Jhona",
+    "Tita Gin",
+    "Tita Vero",
   ],
   age: 7,
   /** Portrait shown in the hero "player card". Files live in /public/album. */
