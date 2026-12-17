@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent } from "react";
+import { useEffect, useEffectEvent, type RefObject } from "react";
 
 export const INK = "#191b24";
 
@@ -11,12 +11,33 @@ export const pick = <T>(items: readonly T[]) => items[Math.floor(Math.random() *
  * how big the canvas is shown.
  */
 export function setupCanvas(canvas: HTMLCanvasElement, width: number, height: number) {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = width * dpr;
-  canvas.height = height * dpr;
+  // Match the pixels actually on screen (it grows in full screen), within reason.
+  const shown = Math.max(1, canvas.clientWidth / width);
+  const scale = Math.min((window.devicePixelRatio || 1) * shown, 4);
+  canvas.width = Math.round(width * scale);
+  canvas.height = Math.round(height * scale);
   const ctx = canvas.getContext("2d")!;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
   return ctx;
+}
+
+/**
+ * Sets the canvas up now and again whenever its displayed size changes
+ * (for example entering full screen), handing `onReady` a fresh context.
+ */
+export function useCanvas(
+  ref: RefObject<HTMLCanvasElement | null>,
+  width: number,
+  height: number,
+  onReady: (ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement) => void,
+) {
+  const ready = useEffectEvent(onReady);
+  useEffect(() => {
+    const canvas = ref.current!;
+    const observer = new ResizeObserver(() => ready(setupCanvas(canvas, width, height), canvas));
+    observer.observe(canvas); // also fires once straight away
+    return () => observer.disconnect();
+  }, [ref, width, height]);
 }
 
 /** Converts a pointer position into the canvas's logical units. */

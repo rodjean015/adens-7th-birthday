@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { burstBricks } from "../../_lib/confetti";
 import { useBestScore } from "../../_hooks/useBestScore";
 import { GameFrame, GameOverlay } from "./GameFrame";
@@ -11,9 +11,9 @@ import {
   pick,
   puff,
   rand,
-  setupCanvas,
   toLocal,
   updatePopups,
+  useCanvas,
   useGameLoop,
   type Popup,
 } from "./canvas";
@@ -224,12 +224,11 @@ export function GiftCatcher() {
   const [newBest, setNewBest] = useState(false);
   const [best, submitBest] = useBestScore("gift-catcher");
 
-  useEffect(() => {
-    const el = canvas.current!;
-    ctx.current = setupCanvas(el, W, H);
+  useCanvas(canvas, W, H, (context, el) => {
+    ctx.current = context;
     font.current = getComputedStyle(el).fontFamily;
-    draw(ctx.current, game.current, font.current);
-  }, []);
+    draw(context, game.current, font.current);
+  });
 
   useGameLoop(status === "playing", (dt) => {
     const g = game.current;

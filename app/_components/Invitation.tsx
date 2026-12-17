@@ -47,7 +47,7 @@ export function Invitation({ guestName }: Props) {
         <Gallery />
         <Wishlist />
         <Arcade />
-        <Rsvp />
+        <Rsvp guestName={guestName} />
       </main>
       <Footer />
     </>

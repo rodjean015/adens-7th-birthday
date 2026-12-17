@@ -13,6 +13,9 @@
   --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
 }
 
+/* A phone turned on its side: wide but short. */
+@custom-variant short-landscape (@media (orientation: landscape) and (max-height: 500px));
+
 html {
   scroll-behavior: smooth;
 }

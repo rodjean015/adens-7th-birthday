@@ -75,18 +75,23 @@ export const party = {
     { src: "/album/7.jpeg", alt: "Aden beside a car with a big pink bow", caption: "New Ride" },
   ] satisfies Photo[],
   /** Start and end, in ISO 8601 with a timezone offset. */
-  startsAt: "2026-12-31T13:00:00+08:00",
+  startsAt: "2026-12-31T12:00:00+08:00",
   /** "Onwards" has no set end; this is only used for the calendar entry. */
   endsAt: "2026-12-31T19:00:00+08:00",
   dateLabel: "Thursday, December 31, 2026",
-  timeLabel: "1:00 PM onwards",
+  timeLabel: "12:00 PM onwards",
   venue: "Penabatan, Pulilan",
   address: "Penabatan, Pulilan, Bulacan",
-  mapUrl: "https://maps.google.com/?q=Penabatan,+Pulilan,+Bulacan",
+  mapUrl: "https://maps.app.goo.gl/iRDMQKjPssGBSVSRA",
   dressCode: "Dress up as your dream town role",
   rsvpBy: "December 28, 2026",
   host: {
     name: "Aden's family",
+    /**
+     * Who RSVPs go to on Messenger: a Facebook username or numeric profile ID
+     * (the number at the end of your chat link). Opens m.me/<this>.
+     */
+    messengerId: "7240622026060482",
     /** Guests message one of these to confirm. Add one entry per parent or platform. */
     socials: [
       { platform: "facebook", name: "Aden's Parents", url: "https://www.facebook.com/messages/e2ee/t/7240622026060482" },

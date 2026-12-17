@@ -34,10 +34,29 @@ const PLATFORM: Record<Social["platform"], { label: string; color: string; icon:
   },
 };
 
-/** Buttons linking to the parents' social media profiles. */
-export function SocialLinks({ socials }: { socials: readonly Social[] }) {
+/** A platform's logo, sized by the caller. */
+export function SocialIcon({ platform, className }: { platform: Social["platform"]; className?: string }) {
   return (
-    <ul className="flex flex-wrap justify-center gap-3">
+    <svg viewBox="0 0 24 24" className={className} aria-hidden>
+      {PLATFORM[platform].icon}
+    </svg>
+  );
+}
+
+type Props = {
+  socials: readonly Social[];
+  /** Text before each name, e.g. "Message" gives "Message Aden's Parents". */
+  verb?: string;
+  /** Full-width buttons stacked down the column. */
+  stretch?: boolean;
+  /** Runs as a button is clicked, before the profile opens. */
+  onOpen?: () => void;
+};
+
+/** Buttons linking to the parents' social media profiles. */
+export function SocialLinks({ socials, verb, stretch = false, onOpen }: Props) {
+  return (
+    <ul className={stretch ? "grid gap-3" : "flex flex-wrap justify-center gap-3"}>
       {socials.map((social) => {
         const p = PLATFORM[social.platform];
         return (
@@ -46,12 +65,13 @@ export function SocialLinks({ socials }: { socials: readonly Social[] }) {
               href={social.url}
               target="_blank"
               rel="noopener noreferrer"
-              className={`block-btn px-4 py-2 font-sans text-base font-extrabold ${p.color}`}
+              onClick={onOpen}
+              className={`block-btn px-4 py-2 font-sans text-base font-extrabold ${p.color} ${stretch ? "w-full py-3" : ""}`}
             >
-              <svg viewBox="0 0 24 24" className="size-5" aria-hidden>
+              <svg viewBox="0 0 24 24" className="size-5 shrink-0" aria-hidden>
                 {p.icon}
               </svg>
-              {social.name}
+              {verb ? `${verb} ${social.name}` : social.name}
               <span className="sr-only"> on {p.label}</span>
             </a>
           </li>

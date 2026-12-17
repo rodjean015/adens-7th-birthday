@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { gsap, MOTION_OK, useGSAP } from "../../_lib/gsap";
 import { party } from "../../_lib/party";
 import { SectionHeading } from "../SectionHeading";
@@ -25,6 +25,21 @@ function GiftIcon() {
       <rect x="5" y="12" width="22" height="16" rx="2" {...stroke} fill="#fff" />
       <path d="M16 12v16M5 18h22" {...stroke} fill="none" />
       <path d="M16 12c-4-6-9-4-7-1s7 1 7 1zm0 0c4-6 9-4 7-1s-7 1-7 1z" {...stroke} fill="#ffc21a" />
+    </svg>
+  );
+}
+
+function FullScreenIcon({ exit }: { exit: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5" aria-hidden>
+      <path
+        d={exit ? "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" : "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"}
+        fill="none"
+        stroke="#191b24"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -70,8 +85,50 @@ const GAMES = [
 export function Arcade() {
   const scope = useRef<HTMLElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const cabinet = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState(0);
+  const [fullScreen, setFullScreen] = useState(false);
   const active = GAMES[selected];
+
+  // Full screen: the browser's own where it exists (Android, desktop), otherwise
+  // (iPhone) the cabinet simply covers the page. Either way the page stays still.
+  async function enterFullScreen() {
+    setFullScreen(true);
+    const el = cabinet.current!;
+    if (document.fullscreenEnabled && el.requestFullscreen) {
+      try {
+        await el.requestFullscreen({ navigationUI: "hide" });
+      } catch {
+        // Refused: the covering mode still works.
+      }
+    }
+  }
+
+  function exitFullScreen() {
+    setFullScreen(false);
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }
+
+  useEffect(() => {
+    if (!fullScreen) return;
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = "hidden";
+    // Leaving the browser's full screen (Esc, back gesture) leaves ours too.
+    const onChange = () => {
+      if (!document.fullscreenElement) setFullScreen(false);
+    };
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") exitFullScreen();
+    };
+    document.addEventListener("fullscreenchange", onChange);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      root.style.overflow = previous;
+      document.removeEventListener("fullscreenchange", onChange);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [fullScreen]);
 
   useGSAP(
     () => {
@@ -112,7 +169,7 @@ export function Arcade() {
     <section
       id="arcade"
       ref={scope}
-      className="relative scroll-mt-24 overflow-hidden border-b-[3px] border-ink bg-[#2b1d6b] px-6 py-28"
+      className="relative scroll-mt-24 overflow-hidden border-b-[3px] border-ink bg-[#2b1d6b] px-4 py-20 sm:px-6 sm:py-28"
     >
       <div className="baseplate pointer-events-none absolute inset-0" aria-hidden />
       <div className="relative mx-auto max-w-5xl">
@@ -156,12 +213,46 @@ export function Arcade() {
             })}
           </div>
 
-          <div className="arcade-cabinet mx-auto w-full max-w-[420px]">
-            <div className="block-card bg-ink p-3 sm:p-4">
+          <div
+            ref={cabinet}
+            data-full={fullScreen}
+            className={`group/cab ${
+              fullScreen
+                ? "fixed inset-0 z-[70] flex justify-center overflow-y-auto overscroll-contain bg-[#2b1d6b] p-2 sm:p-6"
+                : "arcade-cabinet mx-auto w-full max-w-[420px]"
+            }`}
+          >
+            {/*
+              In full screen the cabinet grows as large as the screen's height
+              allows for a 3:4 play area; my-auto centres it but still lets a
+              too-short screen (a phone on its side) scroll to every part.
+            */}
+            <div
+              className={`block-card bg-ink ${
+                fullScreen
+                  ? "my-auto w-[min(100%,calc((100dvh-170px)*0.75+28px))] p-2 sm:w-[min(100%,calc((100dvh-212px)*0.75+44px))] sm:p-4 short-landscape:flex short-landscape:w-auto short-landscape:gap-3 short-landscape:p-2"
+                  : "p-3 sm:p-4"
+              }`}
+            >
               {/* Cabinet marquee */}
-              <p className="mb-3 rounded-lg border-[3px] border-white/20 bg-brick px-3 py-1.5 text-center font-display text-xl text-white [text-shadow:0_2px_0_var(--color-ink)]">
-                {active.name}
-              </p>
+              <div className={`mb-3 flex items-stretch gap-2 ${fullScreen ? "short-landscape:mb-0 short-landscape:w-32 short-landscape:flex-col" : ""}`}>
+                <p
+                  className={`flex flex-1 items-center justify-center rounded-lg border-[3px] border-white/20 bg-brick px-3 py-1.5 text-center font-display text-xl text-white [text-shadow:0_2px_0_var(--color-ink)] ${
+                    fullScreen ? "short-landscape:flex-none short-landscape:py-2.5 short-landscape:leading-tight" : ""
+                  }`}
+                >
+                  {active.name}
+                </p>
+                <button
+                  type="button"
+                  onClick={fullScreen ? exitFullScreen : enterFullScreen}
+                  aria-label={fullScreen ? "Exit full screen" : "Play full screen"}
+                  className="block-btn shrink-0 gap-1.5 bg-white px-3 py-1.5 text-base"
+                >
+                  <FullScreenIcon exit={fullScreen} />
+                  <span className="hidden sm:inline">{fullScreen ? "Exit" : "Full screen"}</span>
+                </button>
+              </div>
               <div id="arcade-panel" role="tabpanel" aria-labelledby={`tab-${active.id}`}>
                 <active.Game key={active.id} />
               </div>
