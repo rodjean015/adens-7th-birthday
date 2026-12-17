@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Lilita_One, Nunito } from "next/font/google";
-import { party, ordinal } from "./_lib/party";
+import { party } from "./_lib/party";
+import { share, siteUrl } from "./_lib/site";
 import "./globals.css";
 
 const lilita = Lilita_One({
@@ -15,8 +16,30 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: `You're Invited! ${party.celebrant}'s ${ordinal(party.age)} Birthday`,
-  description: `Join ${party.celebrant}'s block-building birthday party on ${party.dateLabel} at ${party.venue}.`,
+  metadataBase: new URL(siteUrl),
+  title: share.title,
+  description: share.description,
+  applicationName: `${party.celebrant}'s Birthday Invitation`,
+  keywords: [`${party.celebrant} birthday`, "birthday invitation", "birthday party", "kids party", party.address],
+  alternates: { canonical: "/" },
+  robots: party.allowSearchIndexing ? { index: true, follow: true } : { index: false, follow: false },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: `${party.celebrant}'s Birthday`,
+    title: share.title,
+    description: share.description,
+    locale: "en_PH",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: share.title,
+    description: share.description,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#2f9bff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

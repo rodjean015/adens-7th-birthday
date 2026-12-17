@@ -3,10 +3,8 @@
 import { useRef, useState } from "react";
 import { gsap, useGSAP } from "../_lib/gsap";
 import { party } from "../_lib/party";
-import { Car } from "./town/Car";
-import { House } from "./town/House";
 
-const STATUS_STEPS = ["Paving the roads…", "Building houses…", "Handing out keys…"];
+const STATUS_STEPS = ["Loading bricks…", "Spawning avatars…", "Joining server…"];
 
 type Props = {
   /** Called the moment the loader begins to leave, so the hero can animate in underneath. */
@@ -29,25 +27,22 @@ export function LoadingScreen({ onReveal }: Props) {
         statusRef.current!.textContent = STATUS_STEPS[step];
       };
 
-      // Park the car just in front of the house at the end of the road.
-      const parkingSpot = () => {
-        const lane = scope.current!.querySelector<HTMLElement>(".loader-lane")!;
-        const car = lane.querySelector<HTMLElement>(".loader-car")!;
-        const house = lane.querySelector<SVGElement>(".loader-house")!;
-        return lane.offsetWidth - car.offsetWidth - house.getBoundingClientRect().width - 6;
-      };
-
       const tl = gsap.timeline({ onComplete: () => setFinished(true) });
 
-      tl.from(".loader-title", { y: 20, opacity: 0, duration: 0.4 })
-        .from(".loader-road", { scaleX: 0, duration: 0.5, ease: "power3.out" }, "-=0.1")
-        .from(".loader-house", { y: -60, opacity: 0, duration: 0.6, ease: "bounce.out" }, "-=0.2")
-        .from(".loader-status", { opacity: 0, duration: 0.3 }, "<")
-        // The car drives to the house as loading progresses.
-        .to(".loader-car", { x: parkingSpot, duration: 1.5, ease: "power2.inOut" })
-        .to(".loader-car .car-wheel", { rotation: 720, transformOrigin: "50% 50%", duration: 1.5, ease: "power2.inOut" }, "<")
-        .to(progress, { value: 100, duration: 1.5, ease: "power2.inOut", onUpdate: renderProgress }, "<")
-        .to(".loader-house", { scale: 1.15, duration: 0.15, yoyo: true, repeat: 1 })
+      tl.from(".loader-cube", {
+        scale: 0,
+        rotation: -200,
+        duration: 0.7,
+        ease: "back.out(2)",
+      })
+        .from(".loader-copy > *", { y: 16, opacity: 0, stagger: 0.08, duration: 0.4 }, "-=0.3")
+        .to(".loader-fill", { scaleX: 1, duration: 1.5, ease: "power2.inOut" }, "<")
+        .to(
+          progress,
+          { value: 100, duration: 1.5, ease: "power2.inOut", onUpdate: renderProgress },
+          "<",
+        )
+        .to(".loader-cube", { rotation: "+=90", duration: 0.35, ease: "back.inOut(2)", repeat: 3 }, "<")
         .add(onReveal)
         .to(scope.current, { yPercent: -100, duration: 0.85, ease: "power4.inOut" });
 
@@ -63,29 +58,22 @@ export function LoadingScreen({ onReveal }: Props) {
       ref={scope}
       role="status"
       aria-live="polite"
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-linear-to-b from-[#2f9bff] to-[#9ad6ff] px-6"
+      className="baseplate fixed inset-0 z-50 flex flex-col items-center justify-center gap-8 bg-ink px-6 text-white"
     >
-      <p className="loader-title title-3d mb-10 text-center font-display text-4xl sm:text-5xl">
-        Loading {party.celebrant}&apos;s Town
-      </p>
+      <div className="loader-cube toy-block size-20 rotate-12 border-white bg-brick">
+        <div className="m-auto mt-5 size-6 rounded-sm border-[3px] border-white bg-white/20" />
+      </div>
 
-      <div className="w-full max-w-md">
-        {/* Road with the car driving toward the party house */}
-        <div className="loader-lane relative h-24">
-          <div className="loader-car absolute bottom-0 left-0 w-20">
-            <Car color="#e8392e" />
-          </div>
-          <House
-            variant="cottage"
-            wall="#ffd6e5"
-            roof="#e8392e"
-            accent="#ffffff"
-            className="loader-house absolute right-0 bottom-0 w-20"
-          />
+      <div className="loader-copy flex w-full max-w-sm flex-col items-center gap-4 text-center">
+        <p className="font-display text-2xl tracking-wide sm:text-3xl">
+          {party.celebrant}&apos;s Party Server
+        </p>
+
+        <div className="h-5 w-full overflow-hidden rounded-full border-[3px] border-white">
+          <div className="loader-fill h-full origin-left scale-x-0 bg-grass" />
         </div>
-        <div className="loader-road town-road h-6 origin-left rounded-md border-[3px] border-ink" />
 
-        <p className="loader-status mt-4 flex justify-between text-sm font-extrabold text-ink">
+        <p className="flex w-full justify-between text-sm font-bold text-white/70">
           <span ref={statusRef}>{STATUS_STEPS[0]}</span>
           <span ref={percentRef}>0%</span>
         </p>
