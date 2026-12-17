@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 import { burstBricks } from "../../_lib/confetti";
 import { useBestScore } from "../../_hooks/useBestScore";
 import { GameFrame, GameOverlay } from "./GameFrame";
-import { INK, drawPopups, pick, rand, setupCanvas, toLocal, updatePopups, useGameLoop, type Popup } from "./canvas";
+import { INK, drawPopups, pick, rand, toLocal, updatePopups, useCanvas, useGameLoop, type Popup } from "./canvas";
 
 const W = 360;
 const H = 480;
@@ -201,12 +201,11 @@ export function BalloonPop() {
   const [newBest, setNewBest] = useState(false);
   const [best, submitBest] = useBestScore("balloon-pop");
 
-  useEffect(() => {
-    const el = canvas.current!;
-    ctx.current = setupCanvas(el, W, H);
+  useCanvas(canvas, W, H, (context, el) => {
+    ctx.current = context;
     font.current = getComputedStyle(el).fontFamily;
-    draw(ctx.current, game.current, font.current);
-  }, []);
+    draw(context, game.current, font.current);
+  });
 
   useGameLoop(status === "playing", (dt) => {
     const g = game.current;

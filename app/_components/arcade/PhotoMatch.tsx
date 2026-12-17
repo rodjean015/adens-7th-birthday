@@ -118,7 +118,7 @@ export function PhotoMatch() {
                     matched.has(card.photo) ? "border-grass" : "border-ink"
                   }`}
                 >
-                  <Image src={photo.src} alt="" fill sizes="110px" className="object-cover" />
+                  <Image src={photo.src} alt="" fill sizes="(min-width: 640px) 180px, 25vw" className="object-cover" />
                 </span>
               </span>
             </button>
