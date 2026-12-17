@@ -28,6 +28,12 @@ export type Wish = {
 };
 
 export const party = {
+  /**
+   * Let search engines list the invitation. Off by default because the page
+   * shows a child's photos and the party address. Link previews in chat apps
+   * work either way.
+   */
+  allowSearchIndexing: false,
   celebrant: "Aden",
   age: 7,
   /** Portrait shown in the hero "player card". Files live in /public/album. */
