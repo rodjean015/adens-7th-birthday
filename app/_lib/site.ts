@@ -1,14 +1,14 @@
 import { ordinal, party } from "./party";
 
+/** The invitation's public address. */
+const PUBLIC_URL = "https://you-are-invited-iota.vercel.app";
+
 /**
- * Public address of the site, needed for absolute link-preview URLs.
- * Set NEXT_PUBLIC_SITE_URL when deploying anywhere other than Vercel.
+ * Base for absolute link-preview URLs. Always the public address, so links
+ * shared from preview deployments or local builds still point at the live
+ * invitation. Set NEXT_PUBLIC_SITE_URL to override (e.g. a custom domain).
  */
-export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? PUBLIC_URL;
 
 const occasion = `${party.celebrant}'s ${ordinal(party.age)} Birthday Party`;
 const when = `${party.dateLabel}, ${party.timeLabel}, in ${party.address}`;
