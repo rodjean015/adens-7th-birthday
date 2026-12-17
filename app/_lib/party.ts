@@ -60,6 +60,8 @@ export const party = {
     "Sir Thudz",
     "Tito Kim",
     "Tito Arjay",
+    "Tito David",
+    "Tito Jason",
   ],
   age: 7,
   /** Portrait shown in the hero "player card". Files live in /public/album. */
