@@ -127,7 +127,7 @@ export function Hero({ play, guestName }: HeroProps) {
     <section
       id="top"
       ref={scope}
-      className="relative flex min-h-svh items-center overflow-hidden bg-linear-to-b from-[#2f9bff] via-[#63bbff] to-[#d4eeff] pt-24 pb-[280px] sm:pt-28 sm:pb-[300px]"
+      className="relative flex min-h-svh items-center overflow-hidden bg-linear-to-b from-[#2f9bff] via-[#63bbff] to-[#d4eeff] pt-24 pb-[350px] sm:pt-28 sm:pb-[400px] lg:pb-[300px]"
     >
       <TownScene play={play} />
 
