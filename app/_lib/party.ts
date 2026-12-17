@@ -35,6 +35,23 @@ export const party = {
    */
   allowSearchIndexing: false,
   celebrant: "Aden",
+  /**
+   * Invited guests. Each name gets a personal link (/invite/<name>) that
+   * greets them in the hero. Add or remove names here;
+   * the host page at /guests lists every link ready to copy or share.
+   */
+  guests: [
+    "Ninang Patt",
+    "Ninang Danica",
+    "Ninang Jobi",
+    "Ninang Joyce",
+    "Ninong Martin",
+    "Ninang Geriza & Ninong Bien",
+    "Lolo Edong & Fam",
+    "Tita Jelly & Fam",
+    "Tito Rhudie & Fam",
+    "Tita Jhona",
+  ],
   age: 7,
   /** Portrait shown in the hero "player card". Files live in /public/album. */
   photo: { src: "/album/2.jpeg", alt: "Aden smiling in his varsity jacket" },

@@ -16,7 +16,12 @@ import { Footer } from "./Footer";
  * Page shell. Shows the "joining server" loader first, then lets the
  * hero play its entrance once the loader starts sliding away.
  */
-export function Invitation() {
+type Props = {
+  /** Personal invites pass the guest's name as a promise so it can stream in. */
+  guestName?: Promise<string | null>;
+};
+
+export function Invitation({ guestName }: Props) {
   const [revealed, setRevealed] = useState(false);
   const handleReveal = useCallback(() => setRevealed(true), []);
 
@@ -35,7 +40,7 @@ export function Invitation() {
       <LoadingScreen onReveal={handleReveal} />
       <Navbar play={revealed} />
       <main>
-        <Hero play={revealed} />
+        <Hero play={revealed} guestName={guestName} />
         <Countdown />
         <PartyDetails />
         <Gallery />

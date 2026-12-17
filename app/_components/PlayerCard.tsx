@@ -9,14 +9,14 @@ import { BlockAvatar } from "./BlockAvatar";
 export function PlayerCard() {
   return (
     <div className="relative">
-      <figure className="player-card block-card w-[260px] rotate-2 p-3 sm:w-[310px]">
+      <figure className="player-card block-card w-[220px] rotate-2 p-2.5 sm:w-[280px] sm:p-3 lg:w-[310px]">
         <div className="relative aspect-[4/5] overflow-hidden rounded-xl border-[3px] border-ink bg-sky">
           <Image
             src={party.photo.src}
             alt={party.photo.alt}
             fill
             preload
-            sizes="(min-width: 640px) 310px, 260px"
+            sizes="(min-width: 1024px) 310px, (min-width: 640px) 280px, 220px"
             className="object-cover object-top"
           />
           <span className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full border-2 border-ink bg-white px-2.5 py-0.5 text-xs font-extrabold tracking-wider uppercase">
@@ -26,15 +26,15 @@ export function PlayerCard() {
         </div>
 
         <figcaption className="flex items-center justify-between px-1 pt-3">
-          <span className="font-display text-3xl">{party.celebrant}</span>
-          <span className="player-level rounded-lg border-[3px] border-ink bg-gold px-2.5 font-display text-xl">
+          <span className="font-display text-2xl sm:text-3xl">{party.celebrant}</span>
+          <span className="player-level rounded-lg border-[3px] border-ink bg-gold px-2.5 font-display text-lg sm:text-xl">
             Lv.{party.age}
           </span>
         </figcaption>
       </figure>
 
       {/* Mini avatar sidekick, drawn at half size */}
-      <div className="hero-sidekick absolute -bottom-8 -left-20 hidden h-[170px] w-[110px] sm:block">
+      <div className="hero-sidekick absolute -bottom-8 -left-28 hidden h-[170px] w-[110px] sm:block">
         <div className="origin-top-left scale-50">
           <BlockAvatar showTag={false} />
         </div>
