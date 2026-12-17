@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #191b24;
+  --color-brick: #e8392e;
+  --color-sky: #1f9bff;
+  --color-grass: #22b45a;
+  --color-gold: #ffc21a;
+  --color-grape: #7b5cff;
+  --color-cloud: #f2f7ff;
+
+  --font-display: var(--font-lilita), ui-rounded, system-ui, sans-serif;
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Off-screen entrance offsets must never widen the page. */
+  overflow-x: clip;
+  background: var(--color-cloud);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* ---------- Game-UI building blocks ---------- */
+
+/* White panel with a chunky outline and a hard "block" shadow. */
+@utility block-card {
+  border: 3px solid var(--color-ink);
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 6px 0 0 var(--color-ink);
+}
+
+/* Pressable button: sinks into its shadow when clicked. */
+@utility block-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  border: 3px solid var(--color-ink);
+  border-radius: 0.9rem;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  letter-spacing: 0.02em;
+  box-shadow: 0 5px 0 0 var(--color-ink);
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    filter 120ms ease;
+
+  &:hover {
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 0 var(--color-ink);
+  }
+  &:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 0 var(--color-ink);
+  }
+  &:focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+/* A shaded toy brick with highlights, used for decoration. */
+@utility toy-block {
+  border: 3px solid var(--color-ink);
+  border-radius: 0.65rem;
+  box-shadow:
+    inset 0 -7px 0 rgb(0 0 0 / 0.18),
+    inset 0 5px 0 rgb(255 255 255 / 0.35);
+}
+
+/* Outlined display text with a stacked 3D shadow. */
+@utility title-3d {
+  color: #fff;
+  -webkit-text-stroke: 3px var(--color-ink);
+  paint-order: stroke fill;
+  text-shadow: 0 6px 0 var(--color-ink);
+}
+
+/* Lego-style baseplate studs. */
+@utility baseplate {
+  background-image: radial-gradient(circle, rgb(255 255 255 / 0.22) 3px, transparent 4px);
+  background-size: 34px 34px;
+}
+
+/* ---------- Town pieces ---------- */
+
+/* Top-down town map: pale green blocks crossed by white streets. */
+@utility town-map {
+  background-color: #e6f4de;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 150px, #fff 150px 166px),
+    repeating-linear-gradient(90deg, transparent 0 210px, #fff 210px 226px);
+}
+
+/* Mown-lawn texture for park sections. */
+@utility town-grass {
+  background-color: #3fb86a;
+  background-image: radial-gradient(circle, rgb(0 0 0 / 0.07) 2px, transparent 3px);
+  background-size: 22px 22px;
+}
+
+/* Asphalt with a dashed yellow centre line. */
+@utility town-road {
+  background-color: #3d4250;
+  background-image: repeating-linear-gradient(90deg, #ffd23f 0 40px, transparent 40px 80px);
+  background-size: 100% 6px;
+  background-position: center;
+  background-repeat: no-repeat;
 }
