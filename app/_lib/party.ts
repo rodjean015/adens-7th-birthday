@@ -41,11 +41,14 @@ export const party = {
    * the host page at /guests lists every link ready to copy or share.
    */
   guests: [
+    "Ninang Wendy",
+    "Ninang Jinlea",
     "Ninang Patt",
     "Ninang Danica",
     "Ninang Jobi",
     "Ninang Joyce",
     "Ninong Martin",
+    "Ninong RC",
     "Ninang Geriza & Ninong Bien",
     "Lolo Edong & Fam",
     "Tita Jelly & Fam",
@@ -53,6 +56,10 @@ export const party = {
     "Tita Jhona",
     "Tita Gin",
     "Tita Vero",
+    "Sir Ed",
+    "Sir Thudz",
+    "Tito Kim",
+    "Tito Arjay",
   ],
   age: 7,
   /** Portrait shown in the hero "player card". Files live in /public/album. */
