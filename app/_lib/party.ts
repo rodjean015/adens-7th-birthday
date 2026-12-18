@@ -82,7 +82,7 @@ export const party = {
   timeLabel: "12:00 PM onwards",
   venue: "Penabatan, Pulilan",
   address: "Penabatan, Pulilan, Bulacan",
-  mapUrl: "https://maps.app.goo.gl/iRDMQKjPssGBSVSRA",
+  mapUrl: "https://maps.app.goo.gl/PizRFBkduqUkJGqD6",
   dressCode: "Dress up as your dream town role",
   rsvpBy: "December 28, 2026",
   host: {
