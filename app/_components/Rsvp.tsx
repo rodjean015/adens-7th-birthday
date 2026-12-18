@@ -132,7 +132,7 @@ function RsvpForm({ defaultName }: { defaultName: string }) {
 
       <div className="mt-5 grid gap-3">
         {/* Opens the chat with the message filled in; it's also copied, in case Messenger drops it. */}
-        <a
+        {/* <a
           href={messengerUrl(message)}
           target="_blank"
           rel="noopener noreferrer"
@@ -141,7 +141,7 @@ function RsvpForm({ defaultName }: { defaultName: string }) {
         >
           <SocialIcon platform="messenger" className="size-5 shrink-0" />
           Send on Messenger
-        </a>
+        </a> */}
         {shareSheet && (
           <button type="button" onClick={share} className="block-btn w-full bg-white py-3 font-sans text-base font-extrabold">
             <svg viewBox="0 0 24 24" className="size-5 shrink-0" aria-hidden>
