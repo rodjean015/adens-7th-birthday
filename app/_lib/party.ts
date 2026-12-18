@@ -59,7 +59,7 @@ export const party = {
     "Sir Ed",
     "Sir Thudz",
     "Tito Kim",
-    "Tito Arjay",
+    "Tito Arjay & Fam",
     "Tito David",
     "Tito Jason",
   ],
