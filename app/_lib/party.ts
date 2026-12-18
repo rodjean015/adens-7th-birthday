@@ -49,6 +49,7 @@ export const party = {
     "Ninang Joyce",
     "Ninong Martin",
     "Ninong RC",
+    "Ninong Alec & Fam",
     "Ninang Geriza & Ninong Bien",
     "Lolo Edong & Fam",
     "Tita Jelly & Fam",
