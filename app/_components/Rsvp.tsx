@@ -121,7 +121,7 @@ function RsvpForm({ defaultName }: { defaultName: string }) {
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="e.g. Tita Jelly & Fam"
+          placeholder="e.g. Juan Dela Cruz & Fam"
           autoComplete="name"
           className="w-full rounded-xl border-[3px] border-ink bg-white px-4 py-3 text-base font-semibold outline-none placeholder:text-ink/35 focus-visible:ring-4 focus-visible:ring-gold"
         />
