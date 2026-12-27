@@ -82,9 +82,9 @@ export const party = {
   endsAt: "2026-12-31T19:00:00+08:00",
   dateLabel: "Thursday, December 31, 2026",
   timeLabel: "12:00 PM onwards",
-  venue: "Penabatan, Pulilan",
+  venue: "Milagrosa Happiness Resort",
   address: "Penabatan, Pulilan, Bulacan",
-  mapUrl: "https://maps.app.goo.gl/PizRFBkduqUkJGqD6",
+  mapUrl: "https://maps.app.goo.gl/PXig3kKAQRQgShZN6",
   dressCode: "Dress up as your dream town role",
   rsvpBy: "December 28, 2026",
   host: {
